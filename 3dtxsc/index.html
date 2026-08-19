@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>铁幕战场 · Ironfront</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>铁幕战场</strong><small>IRONFRONT // SIMULATOR</small></div></div>
+      <div class="mission"><span class="live-dot"></span><span id="missionState">部署阶段</span><b>·</b><span>峡谷冲突 07</span></div>
+      <button class="icon-button" id="soundButton" title="切换音效" aria-label="切换音效">⌁</button>
+    </header>
+
+    <section class="command-bar">
+      <div class="stat"><span>回合</span><strong id="roundValue">01</strong></div>
+      <div class="stat"><span>战场预算</span><strong><i id="budgetValue">1,200</i> <em>CR</em></strong></div>
+      <div class="stat"><span>红方战力</span><strong class="red-text" id="redPower">0</strong></div>
+      <div class="stat"><span>蓝方战力</span><strong class="blue-text" id="bluePower">0</strong></div>
+      <div class="objective"><span>任务目标</span><strong>摧毁敌方指挥官</strong></div>
+    </section>
+
+    <section class="game-layout">
+      <aside class="sidebar left-panel">
+        <div class="panel-heading"><span>01 / 我方军备</span><small id="unitCount">0 / 10</small></div>
+        <div class="faction-tabs"><button class="active" data-faction="blue">蓝方</button><button data-faction="red">红方</button></div>
+        <div class="unit-list" id="unitList"></div>
+        <div class="hint"><span>◉</span> 选择兵种后，在战场上点击部署</div>
+      </aside>
+
+      <section class="arena-wrap">
+        <div class="arena-meta"><span><b class="key">LMB</b> 部署单位</span><span><b class="key">SPACE</b> 开始模拟</span><span id="phaseText">战术部署 · 等待指令</span></div>
+        <div class="canvas-frame"><canvas id="battlefield" width="1100" height="650"></canvas><div class="canvas-overlay" id="canvasOverlay"><strong>选择你的战术</strong><span>先部署部队，再开始模拟</span></div></div>
+        <div class="arena-actions"><button class="secondary-button" id="clearButton">清空战场</button><button class="primary-button" id="startButton"><span>▶</span> 开始模拟 <kbd>SPACE</kbd></button></div>
+      </section>
+
+      <aside class="sidebar right-panel">
+        <div class="panel-heading"><span>02 / 战场情报</span><span class="signal">● LIVE</span></div>
+        <div class="intel-card"><div class="intel-label">战场态势</div><div class="balance-bar"><span id="blueBar"></span><span id="redBar"></span></div><div class="balance-labels"><span>蓝方 <b id="bluePercent">0%</b></span><span><b id="redPercent">0%</b> 红方</span></div></div>
+        <div class="feed" id="feed"><div class="feed-title">实时战报</div><p><time>00:00</time> 等待部队部署...</p></div>
+        <div class="legend"><div><i class="legend-dot blue-dot"></i> 蓝方单位</div><div><i class="legend-dot red-dot"></i> 红方单位</div><div><i class="legend-dot gold-dot"></i> 指挥官</div></div>
+      </aside>
+    </section>
+    <footer><span>IRONFRONT SIMULATION SYSTEMS</span><span>BUILD 2.4.7 · ALL SYSTEMS NOMINAL</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
